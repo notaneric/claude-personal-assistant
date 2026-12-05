@@ -54,7 +54,7 @@ Analyze accumulated session data to identify what's working, what isn't, and dra
        (Evidence: 0.28 avg_reward after 5 uses, keep in bank, lower priority)
    ```
 
-7. On approval: edit `CLAUDE.md` with the approved changes and update `last_reflection` timestamp in skill_bank.json.
+7. On approval: edit `CLAUDE.md` with the approved changes and update `last_reflection` timestamp in skill_bank.json. Make the edits in the same session as the approval: a change is done when it is in `CLAUDE.md` and you have re-read it there, not when it is approved.
 
 ## Schedule
 - Auto-triggered every 10 sessions by `/learn`

@@ -3,14 +3,16 @@ name: prompt-quality-gate
 description: |
   Fires before executing any prompt with structural problems. Identifies the issue,
   proposes a fixed version, gets approval, then executes. Prevents wasted tokens on
-  broken inputs.
+  broken inputs. Also covers one check on the assistant's own questions, which needs
+  no approval.
 
   USE-FOR: Any incoming prompt before execution, especially novel tasks, complex
   multi-step requests, first-time output formats, or anything where the instructions
-  are ambiguous or conflicting.
+  are ambiguous or conflicting. Also before asking the user for a date, deadline,
+  amount or identifier that a document, export or email already holds.
 
-  DO-NOT-USE-FOR: Simple follow-up messages in an ongoing conversation where context
-  is already established. Do not apply to routine clarifications or one-word answers.
+  DO-NOT-USE-FOR: The user's simple follow-up messages in an ongoing conversation where
+  context is already established, and their routine clarifications or one-word answers.
 model: inherit
 allowed-tools:
   - Read
@@ -103,6 +105,24 @@ When a gate issue is detected:
 Do not silently fix it. Do not silently execute the broken version. Both paths skip the
 step that matters: making the user aware of the structural problem so they can make a
 real decision.
+
+## One Check on Your Own Questions
+
+The taxonomy above covers prompts you receive. This check covers a question you are
+about to ask, so the gate protocol does not apply: fix the question before you ask it.
+
+### Recall used as a source
+**Signal:** You are about to ask the user for a date, deadline, amount or identifier
+that exists in a document, an export or an email.  
+Examples: "When is the filing due?" with three dates offered as options, "What was the
+invoice total?"  
+**Fix:** Read the value from the document: open it yourself if your tools reach it,
+otherwise ask the user to send the document. Do not assume the value. If you offer
+options, lead with "send me the file and I'll read it off that", and never put a
+guessed value in an option label: options that offer plausible values invite an answer
+from memory, and a date from memory ends up written down as fact. The user's memory of
+a figure is a secondhand copy of the document, so treat it as unverified until the
+document confirms it.
 
 ## The Optimal Prompt Formula
 

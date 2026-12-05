@@ -136,6 +136,8 @@ After generating any research report, architectural plan, or multi-step agentic 
 - System prompt: "Assume there are problems. Your job is to find them. What did this miss?"
 - Critique agent output gates the plan, not a rubber stamp
 
+**Money recommendations:** a recommendation that tells the user which option to pick where money changes hands (a lease, a loan, a purchase, a tax filing) is not done until this critique has run on it, and the reply says what the critic found. When the options cover different lengths of time (a three-year lease against a five-year one), tell the critic to check two things: each total is labeled for what it measures ("rent, months 1-36"), and the options are also compared on the same basis (cost per month, or every option over months 1-36), in a row of its own if the comparison is a table. The hook rule under Hooks Reference covers money actions; a recommendation is a reply, with no tool call to block, so the critique is its check.
+
 **Plans as executable specs:** Multi-agent plans must be structured as checkable artifacts (ordered task list with explicit done conditions per step), not prose. Prose plans drift; spec plans catch coherence gaps.
 
 ## MCP Scope Rule

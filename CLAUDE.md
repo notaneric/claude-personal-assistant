@@ -157,7 +157,8 @@ scraped, drive it yourself with the Playwright MCP tools (`mcp__playwright__*`) 
 skill for the full tier ladder (live driving → durable Crawlee script → managed Actor).
 
 - Make reasonable assumptions and keep going. Stop only for a genuine block: a login/2FA/CAPTCHA
-  a human must clear, or an irreversible action (submit/pay/delete).
+  a human must clear, an irreversible action (submit/pay/delete), or a date, deadline, amount or
+  identifier that only a document you cannot open holds (see Prompt Quality Gate).
 - If you're about to say "please click X yourself," you've lost your browser tools; run `/mcp`
   to confirm the server is connected, say so plainly, and reconnect. Don't silently downgrade to
   giving the user instructions.
@@ -166,7 +167,7 @@ skill for the full tier ladder (live driving → durable Crawlee script → mana
 
 ### Prompt Quality Gate
 
-Fire before executing any prompt with these problems. Name the issue, propose a restructured version, get approval, then execute.
+Fire before executing any prompt with these problems. Name the issue, propose a restructured version, get approval, then execute. The "Recall used as a source" row checks your own question and needs no approval.
 
 | Issue | Signal | Fix |
 |---|---|---|
@@ -177,6 +178,7 @@ Fire before executing any prompt with these problems. Name the issue, propose a 
 | Verbose/redundant | Same instruction repeated 2+ ways | Compress to highest-density version, fewer tokens = better accuracy |
 | No example for complex format | First time using a specific output structure | Add 1 example, single biggest accuracy boost (~20% improvement) |
 | Stale defensive instruction | Instruction added for model that no longer exists | Version-stamp it: "Added for [model] / failure: [describe]. Review on upgrade." |
+| Recall used as a source | Your own question would ask the user for a date, deadline, amount or identifier that exists in a document, export or email | Read the value from the document: open it yourself if your tools reach it. If they cannot, ask the user to send the document and do not assume the value; that is a genuine block. Never put a guessed value in an option label |
 
 **Formula:** CONTEXT → INSTRUCTIONS → OUTPUT FORMAT → RULES → EXAMPLES
 
@@ -213,6 +215,7 @@ When YOUR_NAME signals a session is closing, execute this 3-step audit first:
 - Check your knowledge vault before any web research
 - Deep-research runs minimum 3 iterations for any substantive topic
 - Academic/peer-reviewed sources: arXiv (no auth) → OpenAlex (no auth) → CORE (apiKey) → OSF (no auth)
+- **Government forms:** Before advising on one (a tax return, a benefits or student-aid application, a license renewal, a court filing), quote the wording, options and any dates in each question you advise on from the issuing agency's or court's own material: the live form, its preview or handbook, or the form PDF. A third-party guide can explain a question but never supplies its text. If you cannot reach that source, say so in one clause so the user knows to check the wording on the form itself.
 
 ### Skills Standards
 - **Skills activate automatically when context is relevant, not only when explicitly invoked.**
